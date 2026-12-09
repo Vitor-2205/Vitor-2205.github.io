@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitor Carvalho Alexandre</title>
+<meta name="claude:search" content="Site pessoal futurista e interativo de um estudante de Engenharia de Software, com visual de painel sci-fi em tons escuros, ciano e magenta. Tem fundo de partículas que reage ao cursor, um terminal onde o visitante digita comandos, gráfico clicável de certificações por mês, habilidades que filtram as certificações e cartões com efeito 3D. Parece um portfólio de desenvolvedor no estilo HUD ou cyberpunk.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: futurista, confiante, preciso — um painel de comando pessoal.
+   IDEA: a interface de bordo de uma nave; o visitante opera o perfil do Vitor.
+   PICTURE: rede de partículas viva no topo + terminal operável como peça central.
+   COLOUR and TYPE: espaço profundo #05080f, ciano holográfico, magenta de destaque; Orbitron para títulos, Inter para texto, mono no terminal.
+   LAYOUT: barra HUD fixa, hero em duas colunas que empilha, seções emolduradas por cantos de mira. */
+:root{color-scheme:dark;--bg:#05080f;--bg2:#0a1020;--panel:rgba(14,24,44,.72);--ink:#e8f3ff;--mute:#8fa3c0;--line:rgba(94,242,255,.18);--cy:#5ef2ff;--mg:#ff4fd8;--ok:#7dffb0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(rgba(94,242,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(94,242,255,.035) 1px,transparent 1px);background-size:48px 48px}
+h1,h2,h3{font-family:Orbitron,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin-bottom:8px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);position:relative}.wrap{max-width:1240px;margin:0 auto;position:relative}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--mg);outline-offset:3px}
+.frame{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(8px)}
+.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cy);pointer-events:none}
+.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(5,8,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .hd{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
+.mark{font:800 16px Orbitron,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cy)}.mark b{color:var(--mg)}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:10px 12px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}.nav a.on{color:var(--cy);border-color:var(--cy)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cy),var(--mg))}
+@media(max-width:640px){.mark{display:none}.nav{margin-left:0}}
+</style>
+<header class="top"><div class="hd">
+  <a class="mark" href="#inicio">VCA<b>//</b>SYS</a>
+  <nav class="nav" id="nav"><a href="#terminal">Terminal</a><a href="#sobre">Sobre</a><a href="#experiencia">Missão atual</a><a href="#formacao">Formação</a><a href="#habilidades">Habilidades</a><a href="#certificacoes">Certificações</a><a href="#contato">Contato</a></nav>
+</div><div class="prog" id="prog"></div></header>
+
+<style>
+.hero{min-height:min(860px,calc(100svh - 50px));display:flex;align-items:center;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:140px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;width:100%;z-index:1}
+.st{display:inline-flex;align-items:center;gap:10px;font:13px 'JetBrains Mono',monospace;color:var(--ok);border:1px solid rgba(125,255,176,.35);padding:6px 12px;border-radius:4px;margin-bottom:20px;background:rgba(125,255,176,.06)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;position:relative}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gl{position:relative;display:inline-block}
+.gl:hover{animation:gl .35s steps(2) 2}
+@keyframes gl{0%{text-shadow:3px 0 var(--mg),-3px 0 var(--cy);transform:translateX(1px)}50%{text-shadow:-3px 0 var(--mg),3px 0 var(--cy);transform:translateX(-1px)}100%{text-shadow:none;transform:none}}
+.type{font:17px 'JetBrains Mono',monospace;color:var(--cy);min-height:1.6em;margin:18px 0 26px}
+.type::after{content:"▌";animation:blink 1s infinite;margin-left:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px;padding:0;list-style:none;max-width:460px}
+.stats li{padding:12px 14px}
+.stats b{display:block;font:800 26px Orbitron,sans-serif;color:var(--cy)}.stats span{font-size:13px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;text-decoration:none;font-weight:600;border:1px solid var(--cy);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,color .2s}
+.btn.p{background:var(--cy);color:#02121a}.btn.p:hover{background:var(--mg);border-color:var(--mg)}
+.btn.g{color:var(--cy)}.btn.g:hover{background:rgba(94,242,255,.12)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+</style>
+<section class="band hero" id="inicio">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="st"><i></i>ONLINE · Estagiário de TI na Cadmus</div>
+      <h1><span class="gl">Vitor Carvalho</span><span class="gl">Alexandre</span></h1>
+      <div class="type" id="type" aria-live="polite"></div>
+      <ul class="stats">
+        <li class="frame"><b data-n="38">0</b><span>certificações</span></li>
+        <li class="frame"><b data-n="3">0</b><span>instituições</span></li>
+        <li class="frame"><b>3º</b><span>ano na FIAP</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn p" href="#terminal">Abrir terminal</a>
+        <a class="btn g" href="https://www.linkedin.com/in/vitor-carvalho-alexandre-8a1987355/">LinkedIn ↗</a>
+        <a class="btn g" href="https://github.com/Vitor-2205">GitHub ↗</a>
+      </div>
+    </div>
+
+<style>
+.term{overflow:hidden;box-shadow:0 0 0 1px rgba(94,242,255,.1),0 30px 80px -20px rgba(94,242,255,.25)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:13px 'JetBrains Mono',monospace;color:var(--mute)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--mg)}.term .bar i+i{background:var(--cy)}.term .bar i+i+i{background:var(--ok);margin-right:8px}
+.out{height:330px;overflow-y:auto;padding:14px 16px;font:14px/1.55 'JetBrains Mono',monospace;scrollbar-width:thin}
+.out p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .c{color:var(--cy)}.out .m{color:var(--mg)}.out .k{color:var(--ok)}.out .d{color:var(--mute)}
+.out a{color:var(--cy)}
+.prompt{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 14px}
+.prompt label{font:14px 'JetBrains Mono',monospace;color:var(--mg);white-space:nowrap}
+.prompt input{flex:1;background:none;border:0;color:var(--ink);font:16px 'JetBrains Mono',monospace;min-height:42px;outline:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.quick button{background:rgba(94,242,255,.08);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font:13px 'JetBrains Mono',monospace;color:var(--cy);min-height:36px}
+.quick button:hover{background:rgba(94,242,255,.18)}
+@media(max-width:600px){.out{height:280px;font-size:13px}}
+</style>
+    <div class="frame term" id="terminal">
+      <div class="bar"><i></i><i></i><i></i>vitor@vca-sys:~</div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <form class="prompt" id="tf"><label for="cmd">›</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="digite help e pressione Enter" aria-label="Comando do terminal"></form>
+      <div class="quick" id="quick"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.about p.big{font-size:clamp(18px,2.1vw,22px);line-height:1.55;margin:0}
+.about p.big em{font-style:normal;color:var(--cy)}
+.facts{display:grid;gap:10px;margin:0}
+.facts div{padding:14px 16px}.facts dt{font:12px 'JetBrains Mono',monospace;color:var(--mg)}.facts dd{margin:0;font-weight:600}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sobre"><div class="wrap rv">
+  <h2>Sobre mim</h2>
+  <div class="about">
+    <p class="big">Sou estudante do terceiro ano de <em>Engenharia de Software</em>, com perfil <em>proativo e criativo</em>, sempre em busca de aprendizado contínuo e desenvolvimento técnico na minha área. Tenho facilidade para trabalhar em equipe, boa comunicação e senso de colaboração, contribuindo de forma positiva em ambientes dinâmicos.</p>
+    <dl class="facts">
+      <div class="frame"><dt>STATUS</dt><dd>Estagiário de TI · Cadmus</dd></div>
+      <div class="frame"><dt>FORMAÇÃO</dt><dd>Engenharia de Software · FIAP</dd></div>
+      <div class="frame"><dt>BASE</dt><dd>São Caetano do Sul, SP</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.job{padding:clamp(20px,3vw,34px)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:baseline;margin-bottom:22px}
+.jh .co{font:800 clamp(24px,3vw,32px) Orbitron,sans-serif;color:var(--cy)}
+.jh .when{font:14px 'JetBrains Mono',monospace;color:var(--ok)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.phase{border:1px solid var(--line);border-radius:4px;padding:14px;background:rgba(5,8,15,.5);text-align:left;transition:border-color .2s,background .2s}
+.phase small{display:block;font:12px 'JetBrains Mono',monospace;color:var(--mg)}
+.phase b{display:block;font-weight:600}
+.phase[aria-pressed=true]{border-color:var(--cy);background:rgba(94,242,255,.1)}
+.pd{min-height:96px;margin:0 0 18px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:3px;padding:5px 10px;font:13px 'JetBrains Mono',monospace;color:var(--cy);white-space:nowrap}
+@media(max-width:640px){.phases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experiencia"><div class="wrap rv">
+  <h2>Missão atual</h2>
+  <p class="lead">Experiência profissional. Toque em cada fase para ver os detalhes.</p>
+  <article class="frame job">
+    <div class="jh"><div><div class="co">CADMUS</div><div>Estagiário de TI · Open Finance</div></div><div class="when">abr 2026 — atual</div></div>
+    <div class="phases" id="phases">
+      <button class="phase" data-i="0" aria-pressed="true"><small>FASE 01</small><b>Treinamento</b></button>
+      <button class="phase" data-i="1" aria-pressed="false"><small>FASE 02</small><b>Open Finance</b></button>
+      <button class="phase" data-i="2" aria-pressed="false"><small>FASE 03</small><b>Evolução técnica</b></button>
+    </div>
+    <p class="pd" id="pd"></p>
+    <div class="chips"><span class="chip">SQL</span><span class="chip">Amazon Athena</span><span class="chip">Amazon S3</span><span class="chip">Amazon Redshift</span><span class="chip">Regras de negócio</span><span class="chip">Tickets</span><span class="chip">Relacionamento com clientes</span></div>
+  </article>
+</div></section>
+
+<style>
+.orbit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.orbit::before{content:"";position:absolute;left:4%;right:4%;top:26px;height:2px;background:linear-gradient(90deg,var(--mg),var(--cy),var(--ok));opacity:.5}
+.node{padding:58px 20px 22px;transform-style:preserve-3d;transition:transform .2s}
+.node::marker{content:none}
+.node .dot{position:absolute;top:16px;left:20px;width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:var(--bg);box-shadow:0 0 18px var(--c)}
+.node .y{font:13px 'JetBrains Mono',monospace;color:var(--c)}.node h3{font-size:18px;margin:6px 0}
+@media(max-width:800px){.orbit{grid-template-columns:minmax(0,1fr)}.orbit::before{display:none}}
+</style>
+<section class="band" id="formacao"><div class="wrap rv">
+  <h2>Formação</h2>
+  <p class="lead">A trajetória acadêmica, da base ao momento atual.</p>
+  <div class="orbit">
+    <article class="frame node tilt" style="--c:var(--ok)"><span class="dot"></span><div class="y">2017 — 2020</div><h3>Inglês</h3><div>Prime Language Institute · nível avançado</div></article>
+    <article class="frame node tilt" style="--c:var(--cy)"><span class="dot"></span><div class="y">2021 — 2023</div><h3>Ensino Médio</h3><div>Colégio Eduardo Gomes</div></article>
+    <article class="frame node tilt" style="--c:var(--mg)"><span class="dot"></span><div class="y">CURSANDO · 3º ANO</div><h3>Engenharia de Software</h3><div>FIAP</div></article>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sk section{padding:20px}
+.sk h3{font-size:15px;margin-bottom:14px;color:var(--mg)}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;background:none;border:0;padding:8px 6px;border-radius:4px;text-align:left;min-height:44px}
+.sb:hover{background:rgba(94,242,255,.07)}.sb[disabled]{cursor:default}.sb[disabled]:hover{background:none}
+.sb .n{font-weight:600}.sb .ct{font:13px 'JetBrains Mono',monospace;color:var(--cy);white-space:nowrap}
+.sb .tr{grid-column:1/-1;height:4px;background:rgba(94,242,255,.1);border-radius:2px;overflow:hidden}
+.sb .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--mg));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.hint{font-size:14px;color:var(--mute);margin:14px 0 0}
+@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="habilidades"><div class="wrap rv">
+  <h2>Habilidades</h2>
+  <p class="lead">A barra mostra quantas certificações comprovam cada habilidade. Toque numa delas para ver os certificados.</p>
+  <div class="sk" id="sk"></div>
+  <p class="hint">Habilidades marcadas com “prática” vêm da graduação e da experiência profissional, sem certificado avulso.</p>
+</div></section>
+
+<style>
+.ctop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;margin-bottom:20px}
+.chart{padding:18px 18px 12px}
+.chart h3{font-size:14px;color:var(--mg);margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px}
+.bk{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;background:none;border:0;padding:0;gap:4px}
+.bk .v{font:12px 'JetBrains Mono',monospace;color:var(--cy)}
+.bk .col{width:100%;max-width:38px;background:linear-gradient(var(--cy),rgba(94,242,255,.25));border-radius:3px 3px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1),background .2s;height:0}
+.bk:hover .col{background:linear-gradient(var(--mg),rgba(255,79,216,.25))}
+.bk[aria-pressed=true] .col{background:linear-gradient(var(--mg),rgba(255,79,216,.35));box-shadow:0 0 14px var(--mg)}
+.bl{display:flex;gap:6px;margin-top:6px}.bl span{flex:1;text-align:center;font:13px/1.2 'JetBrains Mono',monospace;color:var(--mute)}.bl small{display:block;font-size:11px;opacity:.8}
+.tools{display:flex;flex-direction:column;gap:12px;padding:18px}
+.tools input{min-height:48px;font-size:16px;padding:10px 14px;border-radius:4px;border:1px solid var(--line);background:rgba(5,8,15,.6);color:var(--ink)}
+.tools input:focus{border-color:var(--cy);outline:none;box-shadow:0 0 0 3px rgba(94,242,255,.15)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--line);background:rgba(5,8,15,.6)}
+.seg button[aria-pressed=true]{background:var(--cy);color:#02121a;border-color:var(--cy);font-weight:600}
+.status{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:14px 'JetBrains Mono',monospace;color:var(--mute)}
+.status b{color:var(--cy)}
+.status button{border:0;background:none;color:var(--mg);font-weight:600;min-height:36px;padding:0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.cert{padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px;transform-style:preserve-3d;transition:transform .15s,border-color .2s;animation:pop .45s both}
+.cert:hover{border-color:var(--o)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.cert .org{display:flex;justify-content:space-between;gap:8px;font:12px 'JetBrains Mono',monospace;color:var(--mute)}
+.cert .org b{color:var(--o)}
+.cert h3{font:600 15.5px/1.4 Inter,sans-serif}
+.cert .code{margin-top:auto;display:flex;align-items:center;gap:8px;font:12px 'JetBrains Mono',monospace;color:var(--mute);overflow-wrap:anywhere;padding-top:6px}
+.cert .code button{flex:none;border:1px solid var(--line);background:rgba(5,8,15,.6);border-radius:3px;padding:6px 10px;font:600 13px Inter,sans-serif;min-height:34px}
+.cert .code button:hover{border-color:var(--cy);color:var(--cy)}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:6px;color:var(--mute);grid-column:1/-1}
+@media(max-width:860px){.ctop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="certificacoes"><div class="wrap rv">
+  <h2>Certificações</h2>
+  <p class="lead">Cursos e bootcamps da Alura, DIO e FIAP. Clique num mês do gráfico, escolha uma instituição ou faça uma busca.</p>
+  <div class="ctop">
+    <div class="frame chart"><h3>CERTIFICAÇÕES POR MÊS</h3><div class="bars" id="bars"></div><div class="bl" id="bl"></div></div>
+    <div class="frame tools">
+      <input id="q" type="search" placeholder="Buscar: Python, AWS, Scrum…" aria-label="Buscar certificações">
+      <div class="seg" id="seg"></div>
+      <div class="status"><span id="count"></span><button id="clear" hidden>× limpar filtros</button></div>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.cbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(22px,4vw,44px)}
+.links{display:grid;gap:10px}
+.links>*{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:12px 16px;text-decoration:none;background:rgba(5,8,15,.5);transition:border-color .2s}
+.links>a:hover{border-color:var(--cy)}
+.links small{display:block;font:12px 'JetBrains Mono',monospace;color:var(--mg)}.links span{overflow-wrap:anywhere}
+.links button{flex:none;border:0;background:var(--cy);color:#02121a;font-weight:700;padding:10px 14px;min-height:44px;border-radius:3px}
+footer{text-align:center;color:var(--mute);font:13px 'JetBrains Mono',monospace;padding:24px;border-top:1px solid var(--line)}
+@media(max-width:760px){.cbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contato"><div class="wrap rv">
+  <div class="frame cbox">
+    <div><h2>Abrir canal de comunicação</h2><p class="lead" style="margin:0">Aberto a oportunidades, projetos e troca de ideias sobre engenharia de software, dados e nuvem.</p></div>
+    <div class="links">
+      <div><span><small>E-MAIL</small>vca2205@gmail.com</span><button id="copyMail">Copiar</button></div>
+      <a href="https://www.linkedin.com/in/vitor-carvalho-alexandre-8a1987355/"><span><small>LINKEDIN</small>vitor-carvalho-alexandre</span>↗</a>
+      <a href="https://github.com/Vitor-2205"><span><small>GITHUB</small>Vitor-2205</span>↗</a>
+    </div>
+  </div>
+</div></section>
+<footer>VCA//SYS · Vitor Carvalho Alexandre · São Caetano do Sul, SP</footer>
+
+<script>
+{
+const C=[
+["Scripting: automação de tarefas com Python e criação de Pipelines no Jenkins","Alura","2026-05","24071d21-fb16-41a8-a140-794e2776bcbe","python devops"],
+["KCS: implementando o serviço centrado no conhecimento","Alura","2026-04","b01089b6-9b0d-4622-94c8-26c5ab0ecfc4","cs"],
+["Customer Success: cultura centrada em cliente","Alura","2026-04","5fe3980c-2587-4a64-9b84-d071a4aceea7","cs"],
+["Produtividade: hábitos e práticas para o dia a dia","Alura","2026-04","5b7e027f-d4d3-4c9a-b501-27a5beeb288c","soft"],
+["Hábitos: da produtividade às metas pessoais","Alura","2026-04","c56c9a8c-e4da-41a5-8a8b-49737b0fb8b8","soft"],
+["Produtividade: construindo hábitos e práticas","Alura","2026-04","d6215c30-ea66-4912-b62f-b3197097dd17","soft"],
+["HTML e CSS: cabeçalho, footer e variáveis CSS","Alura","2026-04","3b23debc-cc1a-48ca-bbf8-e7dd87b9d7c9","web"],
+["HTML e CSS: trabalhando com responsividade e publicação de projetos","Alura","2026-04","94636316-2a59-40d8-bf1a-4fc79370181e","web"],
+["HTML e CSS: Classes, posicionamento e Flexbox","Alura","2026-04","138901df-f1d8-4544-80c6-03b654de9173","web"],
+["HTML e CSS: praticando HTML/CSS","Alura","2026-04","0eb590bf-0486-4ca0-9c56-264300f5698a","web"],
+["Lógica de programação: praticando com desafios","Alura","2026-04","f2f95e8d-f3f9-42d9-8a9f-fc187c900215","logica"],
+["Scrum: agilidade em seu projeto","Alura","2026-04","c3f34b70-8e5c-4c2a-870d-d6c2599bc122","scrum"],
+["Kanban: análises para implementação","Alura","2026-04","12a7b4ca-11e0-4ea0-9ecd-9412f8a49519","kanban"],
+["Equipes ágeis: organizando os papéis em uma equipe","Alura","2026-04","777e9aa4-6b5e-4d65-bf4b-9dd65c177a6f","scrum equipe"],
+["Git e GitHub: compartilhando e colaborando em projetos","Alura","2026-04","04a51718-90b1-4f67-a9b1-84b108f9459c","git equipe"],
+["Quality Assurance: plano de testes e gestão de bugs","Alura","2026-04","94cffb39-0147-4d8b-8be6-d92710ea14e1","qa"],
+["Bootcamp Santander - Infraestrutura Global AWS","DIO","2025-01","ZH0FPXE1","cloud"],
+["Bootcamp Santander - Como a Computação em Nuvem Funciona","DIO","2026-01","WGF06KWT","cloud"],
+["Bootcamp Santander - Introdução à Ciência de Dados e Python","DIO","2026-01","SQQB40GP","python dados"],
+["Bootcamp Santander - Desafios de Código: Aperfeiçoe Sua Lógica e Pensamento Computacional","DIO","2026-01","AL6UNBCM","python logica"],
+["Bootcamp Santander - Dominando Funções Python","DIO","2026-01","ZA6U09ZN","python"],
+["Bootcamp Santander - Aprendendo a Utilizar Dicionários em Python","DIO","2026-01","SHHYDXXG","python"],
+["Bootcamp Santander - Explorando Conjuntos em Python","DIO","2025-11","IBMIZALQ","python"],
+["Bootcamp Santander - Conhecendo Tuplas em Python","DIO","2025-11","XNGANNPC","python"],
+["Bootcamp Santander - Trabalhando com Listas em Python","DIO","2025-11","FNPCMKRE","python"],
+["Bootcamp Santander - Manipulando Strings com Python","DIO","2025-11","WTQAP2VM","python"],
+["Bootcamp Santander - Estruturas Condicionais e de Repetição em Python","DIO","2025-11","UR4TRJXL","python logica"],
+["Bootcamp Santander - Tipos de Operadores com Python","DIO","2025-11","PLHDJDPK","python"],
+["Bootcamp Santander - Conhecendo a Linguagem de Programação Python","DIO","2025-11","1LBKUYRC","python"],
+["Bootcamp Santander - Ambiente de Desenvolvimento e Primeiros Passos com Python","DIO","2025-11","SPAJ2ESE","python"],
+["Bootcamp Santander - Versionamento de código com Git e Github","DIO","2025-11","NN0NWILD","git"],
+["Resolvendo Problemas com Matemática","FIAP","2025-09","b480722a772ebffea40ea6a60aee05b7","logica problemas"],
+["Cybersecurity","FIAP","2025-05","9f6700ca16c927a835d7b11326fc3bf6","sec"],
+["Lógica de programação: explore funções e listas","Alura","2025-03","49caf5cb-e0ae-4f7f-93cf-96006bd92007","logica js"],
+["Cybersecurity Hacker Skills","FIAP","2025-03","c749b7e92d8613047c149293ca8f1ef2","sec"],
+["Formação Social e Sustentabilidade","FIAP","2025-03","5e7ed49b6cb42841d784de01e9bb313e","problemas"],
+["Design Thinking - Process","FIAP","2025-03","df046b01589f76278734dfe0639feda9","problemas"],
+["Lógica de programação: mergulhe em programação com JavaScript","Alura","2025-02","9e45df3d-7b09-4ad0-9828-854b02ea5c06","logica js"]
+];
+const SK=[
+["LINGUAGENS",[["Python","python"],["JavaScript","js"],["HTML e CSS","web"],["TypeScript"],["Java"],["SQL"]]],
+["FERRAMENTAS E NUVEM",[["AWS / Cloud","cloud"],["Git e GitHub","git"],["Jenkins","devops"],["Ciência de dados","dados"],["React com Vite"],["Amazon Athena, S3, Redshift"]]],
+["MÉTODOS E ÁREAS",[["Scrum","scrum"],["Kanban","kanban"],["Quality Assurance","qa"],["Customer Success","cs"],["Cybersecurity","sec"],["Regras de negócio"]]],
+["PESSOAIS",[["Raciocínio lógico","logica"],["Resolução de problemas","problemas"],["Trabalho em equipe","equipe"],["Produtividade","soft"],["Inglês avançado"]]]
+];
+const ORG={Alura:"#5ec8ff",DIO:"#ff4fd8",FIAP:"#7dffb0"};
+const M=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const fmt=d=>{const[y,m]=d.split("-");return M[+m-1]+" "+y};
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tagCount=t=>C.filter(c=>c[4].split(" ").includes(t)).length;
+
+/* ---------- partículas ---------- */
+const cv=$("fx"),ctx=cv.getContext("2d");let P=[],W=0,H=0,mx=-999,my=-999;
+const sizeFx=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(110,W*H/11000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6}));frame()};
+const frame=()=>{ctx.clearRect(0,0,W,H);for(const p of P){if(!RM){const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<14000){p.vx+=dx/dd*1.4;p.vy+=dy/dd*1.4}p.vx*=.985;p.vy*=.985;p.vx+=(Math.random()-.5)*.02;p.vy+=(Math.random()-.5)*.02;p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}}
+  for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){ctx.strokeStyle=`rgba(94,242,255,${(1-d/120)*.35})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    const m=Math.hypot(P[i].x-mx,P[i].y-my);if(m<160){ctx.strokeStyle=`rgba(255,79,216,${(1-m/160)*.6})`;ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(mx,my);ctx.stroke()}}
+  for(const p of P){ctx.fillStyle="rgba(200,250,255,.85)";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}};
+let fxOn=true;const loop=()=>{if(fxOn)frame();if(!RM)requestAnimationFrame(loop)};
+const fxRo=new ResizeObserver(sizeFx);fxRo.observe(cv);
+const fxIo=new IntersectionObserver(e=>{fxOn=e[0].isIntersecting});fxIo.observe(cv);
+const hero=$("inicio");hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener("pointerleave",()=>{mx=my=-999});
+if(!RM)requestAnimationFrame(loop);
+
+/* ---------- digitação ---------- */
+const roles=["Estudante de Engenharia de Software","Estagiário de TI · Open Finance","SQL · AWS · Python","Sempre aprendendo algo novo"];
+let ri=0,ci=0,del=false;const ty=$("type");
+const tick=()=>{const w=roles[ri];ci+=del?-1:1;ty.textContent=w.slice(0,ci);let t=del?35:65;if(!del&&ci===w.length){del=true;t=1700}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;t=300}setTimeout(tick,t)};
+if(RM)ty.textContent=roles[0];else tick();
+
+/* ---------- contadores ---------- */
+const cIo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n;let s=null;const st=t=>{s??=t;const k=Math.min((t-s)/1200,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};RM?el.textContent=n:requestAnimationFrame(st);cIo.unobserve(el)}));
+document.querySelectorAll("[data-n]").forEach(el=>cIo.observe(el));
+
+/* ---------- terminal ---------- */
+const out=$("out"),inp=$("cmd");const hist=[];let hi=0;
+const print=(h,cls="")=>{const p=document.createElement("p");if(cls)p.className=cls;p.innerHTML=h;out.appendChild(p);out.scrollTop=out.scrollHeight};
+const CMD={
+help:()=>print(`Comandos disponíveis:
+  <span class="c">whoami</span>       quem é o Vitor
+  <span class="c">sobre</span>        perfil pessoal
+  <span class="c">missao</span>       experiência atual
+  <span class="c">formacao</span>     trajetória acadêmica
+  <span class="c">skills</span>       habilidades
+  <span class="c">certs</span> [termo] lista certificações (ex: certs aws)
+  <span class="c">contato</span>      e-mail e redes
+  <span class="c">goto</span> [seção] rola até uma seção
+  <span class="c">clear</span>        limpa a tela`),
+whoami:()=>print(`<span class="k">Vitor Carvalho Alexandre</span> — estudante de Engenharia de Software (FIAP, 3º ano) e estagiário de TI na Cadmus.`),
+sobre:()=>print("Proativo e criativo, sempre em busca de aprendizado contínuo. Facilidade para trabalhar em equipe, boa comunicação e senso de colaboração."),
+missao:()=>print(`<span class="m">CADMUS</span> · Estagiário de TI · abr 2026 — atual
+› 3 meses de treinamento
+› Equipe de Open Finance: atendimento, análise e resolução de tickets
+› Colaboração com o squad de Telemetria
+› SQL, regras de negócio, Amazon Athena, S3 e Redshift`),
+formacao:()=>print(`› FIAP · Engenharia de Software · cursando o 3º ano
+› Colégio Eduardo Gomes · Ensino Médio · 2021–2023
+› Prime Language Institute · Inglês · 2017–2020`),
+skills:()=>print(SK.map(([h,l])=>`<span class="m">${h}</span>\n  ${l.map(s=>s[0]).join(" · ")}`).join("\n")),
+certs:a=>{const q=norm(a.join(" "));const l=C.filter(c=>!q||norm(c[0]+" "+c[1]+" "+c[4]).includes(q));if(!l.length)return print(`Nenhuma certificação encontrada para "${esc(a.join(" "))}".`,"d");print(`<span class="k">${l.length}</span> certificação(ões)${q?` para "${esc(a.join(" "))}"`:""}:\n`+l.slice(0,12).map(c=>`  <span class="d">[${c[1]}]</span> ${esc(c[0])}`).join("\n")+(l.length>12?`\n  <span class="d">… e mais ${l.length-12}. Veja a seção Certificações.</span>`:""))},
+contato:()=>print(`E-mail:   <span class="c">vca2205@gmail.com</span>
+LinkedIn: <a href="https://www.linkedin.com/in/vitor-carvalho-alexandre-8a1987355/">linkedin.com/in/vitor-carvalho-alexandre</a>
+GitHub:   <a href="https://github.com/Vitor-2205">github.com/Vitor-2205</a>`),
+goto:a=>{const map={sobre:"sobre",missao:"experiencia",experiencia:"experiencia",formacao:"formacao",skills:"habilidades",habilidades:"habilidades",certs:"certificacoes",certificacoes:"certificacoes",contato:"contato"};const id=map[norm(a[0]||"")];if(!id)return print("Uso: goto sobre | missao | formacao | skills | certs | contato","d");print(`Navegando para ${id}…`,"d");setTimeout(()=>$(id).scrollIntoView({behavior:RM?"auto":"smooth"}),250)},
+clear:()=>{out.innerHTML=""}
+};
+const run=raw=>{const s=raw.trim();if(!s)return;print(`<span class="m">vitor@vca-sys</span>:<span class="c">~</span>$ ${esc(s)}`);const[c,...a]=s.split(/\s+/);const f=CMD[norm(c)];f?f(a):print(`Comando não encontrado: ${esc(c)}. Digite <span class="c">help</span>.`,"d");hist.push(s);hi=hist.length};
+$("tf").addEventListener("submit",e=>{e.preventDefault();run(inp.value);inp.value=""});
+inp.addEventListener("keydown",e=>{if(e.key==="ArrowUp"&&hi>0){hi--;inp.value=hist[hi];e.preventDefault()}else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||"";e.preventDefault()}else if(e.key==="Tab"){const m=Object.keys(CMD).find(k=>k.startsWith(inp.value.toLowerCase()));if(m&&inp.value){inp.value=m;e.preventDefault()}}});
+$("quick").innerHTML=["help","whoami","missao","skills","certs python","contato"].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join("");
+$("quick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)run(b.dataset.c)});
+print(`<span class="k">VCA//SYS v2.0</span> — sistema iniciado.`);
+print(`Digite <span class="c">help</span> para ver os comandos, ou toque nos atalhos abaixo.`,"d");
+
+/* ---------- missão ---------- */
+const PH=["Começou com um período de três meses de treinamento oferecido pela Cadmus, preparando a base técnica e de negócio para atuar com clientes.","Passou a integrar a equipe de Open Finance, sendo responsável pelo atendimento, análise e resolução de tickets, em colaboração com o squad de Telemetria.","Aprofundou conhecimentos em regras de negócio, SQL e AWS (Amazon Athena, S3 e Redshift), além de desenvolver comunicação e relacionamento com clientes: contato diário para entender necessidades, esclarecer dúvidas, identificar melhorias e propor soluções."];
+const setPh=i=>{document.querySelectorAll(".phase").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));$("pd").textContent=PH[i]};
+$("phases").addEventListener("click",e=>{const b=e.target.closest(".phase");if(b)setPh(+b.dataset.i)});setPh(0);
+
+/* ---------- habilidades ---------- */
+const maxT=Math.max(...SK.flatMap(g=>g[1]).filter(s=>s[1]).map(s=>tagCount(s[1])));
+$("sk").innerHTML=SK.map(([h,l])=>`<section class="frame"><h3>${h}</h3>${l.map(([n,t])=>{const k=t?tagCount(t):0;return `<button class="sb" ${t?`data-t="${t}" data-n="${esc(n)}"`:"disabled"}><span class="n">${esc(n)}</span><span class="ct">${t?k+" cert. →":"prática"}</span><span class="tr"><i data-w="${t?Math.max(8,k/maxT*100):100}" style="${t?"":"background:rgba(143,163,192,.35)"}"></i></span></button>`}).join("")}</section>`).join("");
+const skIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(".tr i").forEach(i=>i.style.width=i.dataset.w+"%");skIo.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll("#sk section").forEach(s=>skIo.observe(s));
+
+/* ---------- certificações ---------- */
+const st={q:"",org:"Todas",tag:"",tagName:"",mon:""};
+const months=[...new Set(C.map(c=>c[2]))].sort();
+const mc=m=>C.filter(c=>c[2]===m).length,mMax=Math.max(...months.map(mc));
+$("bars").innerHTML=months.map(m=>`<button class="bk" data-m="${m}" aria-pressed="false" aria-label="${fmt(m)}: ${mc(m)} certificações"><span class="v">${mc(m)}</span><span class="col" data-h="${mc(m)/mMax*100}"></span></button>`).join("");
+$("bl").innerHTML=months.map(m=>{const[y,mm]=m.split("-");return `<span>${M[+mm-1]}<small>${y.slice(2)}</small></span>`}).join("");
+const bIo=new IntersectionObserver(es=>{if(es[0].isIntersecting){document.querySelectorAll(".col").forEach(c=>c.style.height=`max(4px,calc(${c.dataset.h}% - 20px))`);bIo.disconnect()}},{threshold:.3});bIo.observe($("bars"));
+const orgs=["Todas","Alura","DIO","FIAP"];
+const draw=()=>{
+  const q=norm(st.q.trim());
+  const list=C.filter(c=>(st.org==="Todas"||c[1]===st.org)&&(!st.tag||c[4].split(" ").includes(st.tag))&&(!st.mon||c[2]===st.mon)&&(!q||norm(c[0]+" "+c[1]).includes(q)));
+  $("grid").innerHTML=list.length?list.map((c,i)=>`<article class="frame cert tilt" style="--o:${ORG[c[1]]};animation-delay:${Math.min(i,12)*30}ms"><div class="org"><b>${esc(c[1])}</b><span>${fmt(c[2])}</span></div><h3>${esc(c[0])}</h3><div class="code"><span>${esc(c[3])}</span><button data-c="${esc(c[3])}">Copiar</button></div></article>`).join(""):`<div class="empty">Nenhuma certificação encontrada com esses filtros.</div>`;
+  let t=`<b>${list.length}</b>/${C.length} exibidas`;if(st.tag)t+=` · ${esc(st.tagName)}`;if(st.mon)t+=` · ${fmt(st.mon)}`;
+  $("count").innerHTML=t;
+  $("clear").hidden=!(st.q||st.tag||st.mon||st.org!=="Todas");
+  $("seg").innerHTML=orgs.map(o=>`<button aria-pressed="${st.org===o}" data-o="${o}">${o} · ${o==="Todas"?C.length:C.filter(c=>c[1]===o).length}</button>`).join("");
+  document.querySelectorAll(".bk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.mon));
+};
+$("q").addEventListener("input",e=>{st.q=e.target.value;draw()});
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.org=b.dataset.o;draw()}});
+$("bars").addEventListener("click",e=>{const b=e.target.closest(".bk");if(b){st.mon=st.mon===b.dataset.m?"":b.dataset.m;draw()}});
+$("clear").addEventListener("click",()=>{Object.assign(st,{q:"",org:"Todas",tag:"",tagName:"",mon:""});$("q").value="";draw()});
+$("sk").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;Object.assign(st,{tag:b.dataset.t,tagName:b.dataset.n,org:"Todas",q:"",mon:""});$("q").value="";draw();$("certificacoes").scrollIntoView({behavior:RM?"auto":"smooth"})});
+
+/* ---------- copiar ---------- */
+const copy=async(text,btn)=>{const old=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent="Copiado ✓"}catch(err){btn.textContent="Selecione e copie"}setTimeout(()=>btn.textContent=old,1600)};
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(b)copy(b.dataset.c,b)});
+$("copyMail").addEventListener("click",e=>copy("vca2205@gmail.com",e.currentTarget));
+
+/* ---------- efeito 3D nos cartões ---------- */
+if(!RM&&matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove",e=>{const t=e.target.closest(".tilt");document.querySelectorAll(".tilt[style*='rotate']").forEach(x=>{if(x!==t)x.style.transform=""});if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(700px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateZ(4px)`});
+}
+
+/* ---------- navegação, progresso e revelação ---------- */
+const links=[...document.querySelectorAll("#nav a")];
+const navIo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)navIo.observe(s)});
+const rvIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIo.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".rv").forEach(el=>rvIo.observe(el));
+addEventListener("scroll",()=>{const h=document.documentElement;$("prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+
+draw();
+}
+</script>
+</body>
+</html>
