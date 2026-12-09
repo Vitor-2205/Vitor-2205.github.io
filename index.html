@@ -364,7 +364,7 @@ const hero=$("inicio");hero.addEventListener("pointermove",e=>{const r=cv.getBou
 if(!RM)requestAnimationFrame(loop);
 
 /* ---------- digitação ---------- */
-const roles=["Estudante de Engenharia de Software","Estagiário de TI · Open Finance","SQL · AWS · Python","Sempre aprendendo algo novo"];
+const roles=["Estudante de Engenharia de Software","Estagiário de TI · CADMUS","SQL · AWS · Python","Sempre aprendendo algo novo"];
 let ri=0,ci=0,del=false;const ty=$("type");
 const tick=()=>{const w=roles[ri];ci+=del?-1:1;ty.textContent=w.slice(0,ci);let t=del?35:65;if(!del&&ci===w.length){del=true;t=1700}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;t=300}setTimeout(tick,t)};
 if(RM)ty.textContent=roles[0];else tick();
